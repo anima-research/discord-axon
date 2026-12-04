@@ -1,5 +1,15 @@
 # Discord AXON Server
 
+> **Deprecated / Legacy Repository**
+>
+> `discord-axon` belongs to the superseded Connectome-TS / AXON architecture and is **no longer actively maintained**. For new Discord integrations, use the active Connectome & MCPL v0.5 stack instead:
+>
+> - **Single-agent Discord MCPL server:** [anima-research/discord-mcpl](https://github.com/anima-research/discord-mcpl)
+> - **Multi-agent shared Discord bridge:** [anima-research/portal](https://github.com/anima-research/portal)
+> - **Agent runtime & host:** [anima-research/connectome-host](https://github.com/anima-research/connectome-host)
+>
+> Original documentation is retained below for archival reference.
+
 A comprehensive Discord integration server for Connectome that combines:
 - Discord bot connectivity via WebSocket
 - AXON module serving with hot reload
