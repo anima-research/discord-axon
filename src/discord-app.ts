@@ -137,9 +137,15 @@ class DiscordMessageReceptor extends BaseReceptor {
     };
     
     // If this is from the bot itself, mark it as agent-generated
-    if (authorId === botUserId) {
-      speechFacet.agentId = 'connectome'; // TODO: Make configurable
-      speechFacet.agentName = 'Connectome';
+    if (botUserId && authorId === botUserId) {
+      const configuredAgentId = state.facets.get('discord-config-agentId')?.state?.value;
+      const configuredAgentName = state.facets.get('discord-config-agentName')?.state?.value;
+      speechFacet.agentId = typeof configuredAgentId === 'string' && configuredAgentId.trim()
+        ? configuredAgentId
+        : 'connectome';
+      speechFacet.agentName = typeof configuredAgentName === 'string' && configuredAgentName.trim()
+        ? configuredAgentName
+        : 'Connectome';
     }
     
     // Create message facet (eventType must be in state for proper serialization!)
